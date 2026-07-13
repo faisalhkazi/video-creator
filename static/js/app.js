@@ -275,7 +275,7 @@ async function validateProject() {
         if (result.success) {
 
             document
-                .getElementById("create-video-btn")
+                .getElementById("renderBtn")
                 .disabled = false;
 
             alert("Validation Successful");
@@ -285,7 +285,7 @@ async function validateProject() {
         else {
 
             document
-                .getElementById("create-video-btn")
+                .getElementById("renderBtn")
                 .disabled = true;
 
             alert("Validation Failed");
@@ -308,3 +308,98 @@ async function validateProject() {
 document
     .getElementById("validate-btn")
     .addEventListener("click", validateProject);
+
+async function createVideo() {
+
+	document.getElementById("progress-text").innerHTML =
+"Rendering Video...";
+
+	document.getElementById("render-progress").style.width = "20%";
+	document.getElementById("render-progress").innerText = "20%";
+
+    if (!app.projectId) {
+
+        alert("Create Project First");
+        return;
+
+    }
+
+    const btn = document.getElementById("renderBtn");
+
+    btn.disabled = true;
+    btn.innerText = "Rendering...";
+
+    try {
+
+
+	    const response = await fetch(
+		    `/api/render/${app.projectId}`,
+		    {
+			    method: "POST"
+		    }
+	    );
+
+	    const text = await response.text();
+
+	    console.log("HTTP Status:", response.status);
+	    console.log("Response:", text);
+
+	    if (!response.ok) {
+		    alert("Backend Error:\n\n" + text);
+		    return;
+	    }
+
+	    const result = JSON.parse(text);
+
+
+
+
+        if (result.success) {
+
+		const downloadSection = document.getElementById("downloadSection");
+
+		const downloadBtn = document.getElementById("downloadBtn");
+
+		if (downloadSection && downloadBtn) {
+
+			downloadSection.style.display = "block";
+
+			downloadBtn.href = `/download/${app.projectId}`;
+
+		}
+
+
+            document.getElementById("progress-text").innerHTML =
+                "✅ Video Created Successfully";
+
+            document.getElementById("render-progress").style.width = "100%";
+            document.getElementById("render-progress").innerText = "100%";
+
+            alert("Video Created Successfully!");
+
+        }
+        else {
+
+            alert("Rendering Failed");
+
+        }
+
+    }
+	catch (err) {
+
+		console.error(err);
+
+		alert(
+			"Rendering Failed\n\n" +
+			err.message
+		);
+
+	}
+
+
+
+
+    btn.disabled = false;
+    btn.innerText = "🎬 Create Video";
+
+}

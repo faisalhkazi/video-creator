@@ -376,18 +376,19 @@
 
         <div class="col">
 
-            <button
-                id="create-video-btn"
-                class="btn btn-success btn-lg w-100"
-                disabled>
+		<button
+				id="renderBtn"
+				onclick="createVideo()">
 
-                🎬 Create Video
+			🎬 Create Video
 
-            </button>
+		</button>
+
 
         </div>
 
     </div>
+	
 
 
 
@@ -406,6 +407,19 @@
                     <strong>Progress</strong>
 
                 </div>
+
+		<div id="downloadSection" style="display:none;margin-top:20px;">
+
+			<a
+					id="downloadBtn"
+					class="btn btn-success"
+					download>
+
+				⬇ Download Final Video
+
+			</a>
+
+		</div>
 
                 <div class="card-body">
 
