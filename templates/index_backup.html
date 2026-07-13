@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reelmaker — audio + images to video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+
+
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="dot"></span>Video Creator Studio</div>
+    <span class="step-label">build your video</span>
+  </header>
+
+  <section class="panel">
+
+    <div class="panel-title">
+        Project
+    </div>
+
+    <p id="project-status">
+
+        No Project Created
+
+    </p>
+
+    <button
+        id="create-project-btn"
+        class="render-btn">
+
+        Create New Project
+
+    </button>
+
+</section>
+
+  <section class="panel">
+
+    <div class="panel-title">
+        Project
+    </div>
+
+    <p id="project-status">
+        No project created
+    </p>
+
+    <button
+        id="create-project-btn"
+        class="render-btn">
+
+        Create New Project
+
+    </button>
+
+</section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <div class="panel-title"><span class="swatch audio"></span>audio files</div>
+      <div class="dropzone" id="audio-drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+        <p class="primary">drop audio here or click to browse</p>
+        <p class="secondary">mp3 · wav · m4a · any format</p>
+        <input type="file" id="audio-input" accept="audio/*" multiple hidden>
+      </div>
+      <div class="file-list" id="audio-list"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="swatch image"></span>image files</div>
+      <div class="dropzone" id="image-drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-4 4-3-3-5 5"/></svg>
+        <p class="primary">drop images here or click to browse</p>
+        <p class="secondary">jpg · png · heic · any format</p>
+        <input type="file" id="image-input" accept="image/*" multiple hidden>
+      </div>
+      <div class="file-list" id="image-list"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="timeline-panel">
+      <div class="timeline-header">
+        <h2 style="margin:0">timeline</h2>
+        <span class="count" id="pair-count">pair one image per audio clip</span>
+      </div>
+      <div class="filmstrip" id="filmstrip">
+        <p class="empty-timeline">upload files above to build the timeline</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2>video settings</h2>
+      <div class="settings-grid">
+        <div>
+          <label for="secs-range">seconds per image</label>
+          <div class="range-row">
+            <input type="range" id="secs-range" min="2" max="15" value="5" step="1">
+            <span class="range-out" id="secs-out">5s</span>
+          </div>
+        </div>
+        <div>
+          <label for="transition-select">transition</label>
+          <select id="transition-select">
+            <option value="crossfade">crossfade</option>
+            <option value="cut">cut</option>
+            <option value="slide">slide</option>
+          </select>
+        </div>
+        <div>
+          <label for="res-select">resolution</label>
+          <select id="res-select">
+            <option value="1080p">1080p</option>
+            <option value="720p">720p</option>
+            <option value="4k">4k</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="render-btn" id="render-btn" disabled>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+    create video
+  </button>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    <p class="progress-label" id="progress-label">rendering frames from your audio and images…</p>
+  </div>
+
+  <div class="output-card" id="output-card">
+    <div class="output-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="output-info">
+      <p class="output-name">video.mp4</p>
+      <p class="output-sub">ready to download</p>
+    </div>
+    <button class="download-btn" id="download-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      download
+    </button>
+  </div>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+
+
+
+</body>
+</html>
+
